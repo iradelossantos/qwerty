@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QWERTY Side Counter</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+  }
+  input, button {
+    padding: 10px;
+    font-size: 16px;
+    margin: 5px 0;
+  }
+</style>
+</head>
+<body>
+
+<h1>QWERTY Left/Right Letter Counter</h1>
+
+<label for="phrase">Enter a phrase:</label><br>
+<input type="text" id="phrase" placeholder="Type your phrase here">
+<button onclick="countSides()">Count Left/Right Letters</button>
+
+<h2>Results:</h2>
+<p id="results"></p>
+
+<script>
+  function countSides() {
+    const phrase = document.getElementById('phrase').value.toLowerCase();
+    
+    // Define left and right letters based on QWERTY
+    const leftSide = 'qwertasdfgzxcvb';
+    const rightSide = 'yuiophjklnm';
+    
+    let leftCount = 0;
+    let rightCount = 0;
+    
+    for (let char of phrase) {
+      if (leftSide.includes(char)) {
+        leftCount++;
+      } else if (rightSide.includes(char)) {
+        rightCount++;
+      }
+    }
+    
+    document.getElementById('results').innerHTML = `
+      Left side letters: ${leftCount}<br>
+      Right side letters: ${rightCount}
+    `;
+  }
+</script>
+
+</body>
+</html>
